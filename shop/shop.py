@@ -13,7 +13,7 @@
 # FixedDiscount(amount=3000, min_total=20000)	
 # 상품 합계가 20,000원 이상이면 3,000원, 아니면 0원
 
-
+#while True:
 
 print("-"*65)
 print("1.상품목록  2.담기  3.빼기  4.장바구니  5.쿠폰  6.결제  q.종료") 
@@ -79,50 +79,54 @@ if prd5.stock > 0:
 else:
     print(f"{prd5.number}. {prd5.name:<13} {prd5.price:,}원 {prd5.stock}개 (품절)")
 
-
-def main():
-    shopping()
-    
 #상품리스트
 product_list = [prd1,prd2,prd3,prd4,prd5]
 
-#while True 선택
+
+
+    #주문데이터
+orders = {}
 
 while True:
     # print("1.상품목록  2.담기  3.빼기  4.장바구니  5.쿠폰  6.결제  q.종료")
     pick = int(input("상품 번호: "))
-
-# 상품번호:
+    
+#품절확인
     for item in product_list:
-
-       
         if pick == item.number:
             if item.stock == 0:
                 print ("품절된 상품입니다.")
+                break
+
+#수량입력          
+            amount = int(input("수량:"))
+
+            if  amount <= 0:    
+                print ("수량은 1개 이상 입력하세요.") 
+                break 
+#재고확인           
+            if orders.get(item.name, 0) + amount > item.stock:
+                print(f"재고가 부족합니다. (담을 수 있는 수량: {(item.stock) - orders.get(item.name,0)})")
+                break
+
+            if item.name in orders:
+                orders[item.name] += amount
             else:
-                amount =int(input("수량: "))
-
-                if  amount <= 0:
-                    print ("수량은 1개 이상 입력하세요.")            
-                elif amount > item.stock: 
-                    print(f"재고가 부족합니다. (담을 수 있는 수량: {item.stock})")
-                else:
-                    print(f"{item.name} {amount}개를 담았습니다.")
-                    break
-
-    #주문데이터
-        orders = [
-            (amount) 
-        ]
+                orders[item.name] = amount
+                print(f"{item.name} {amount}개를 담았습니다.")
+                break
 
 
     #리스트 금액
     total_price = 0
 
-    for name, price, stock in orders:
-        subtotal = price * amount
-        total_amount += subtotal
-        print(f"{name:>10} x {amount} {subtotal:,}원\n")
+    #for name, price, stock in orders:
+
+        #total_price += price
+        #total_price += stock
+        #subtotal = price * amount
+        #total_amount += subtotal
+        #print(f"{name:>10} x {amount} {subtotal:,}원\n")
 
     #총 금액
     #print("-"*65)
@@ -140,25 +144,4 @@ while True:
 # 쿠폰:x  클래스: 디스카운트 #할인금액계산 항상0원
 # 쿠폰:10%할인 (최대5천원) 클래스 RateDiscount(rate=0.1, max_amount=5000) 계산상품 합계 × 10%, 단 5,000원을 넘지 않음. 원 단위 미만은 버림
 # 쿠폰:3,000원 할인 (20,000원 이상 구매 시) 클래스:FixedDiscount(amount=3000, min_total=20000) 할인금액계산상품 합계가 20,000원 이상이면 3,000원, 아니면 0원
-
-
-
-
-
-
-
-            
-
-              
-    
-# if 있으면 뭐를 뭐개 담았습니다. 
-# elif ->품절된상품입니다. 
-# else 재고가부족합니다. 
-    
-
-
-    
-
-    
-
 
