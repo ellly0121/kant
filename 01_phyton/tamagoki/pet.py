@@ -1,6 +1,8 @@
 # 펫 한마리를 표현하는 클래스
 
 import random
+#from config import START_HUNGER, START_HAPPY, START_ENERGY
+import config
 
 class Pet:
     #클래스 변수
@@ -9,11 +11,10 @@ class Pet:
 
     def __init__(self, name): # 펫을 호출할 때 처음 부르는 메서드
         self.name = name #이름
-        self.hunger = 30 #배고픔 (0~100)
-        self.happy = 70 #행복도(0~100)
-        self.energy = 70 #에너지(0~100)
+        self.hunger = config.START_HUNGER #배고픔 (0~100)
+        self.happy = config.START_HAPPY #행복도(0~100)
+        self.energy = config.START_ENERGY #에너지(0~100)
         self.alive = True
-        Pet.count 
         Pet.count += 1
 
         #공통 메서드
@@ -84,33 +85,39 @@ class Pet:
             self.alive = False
 
     #---테스트코드---
-choco= Pet("초코")
-print(choco)
-dubu= Pet("두부")
+# pet.py 을 직접 실행했을 때 uv run pet.py 만 실행된다. import 했을 때는 실행되지 않는다.
+if __name__ == "__main__":
+
+    choco= Pet("초코")
+    print(choco)
+    dubu= Pet("두부")
 
 
-print("입양한 펫 수:", Pet.count)
+    print("입양한 펫 수:", Pet.count)
 
-day = 1 
+    day = 1 
 
-while choco.alive:
-    choco.pass_time()
-    print(f"{day}일차: 배고픔 {choco.hunger}, 행복도 {choco.happy}")
-    day += 1
+    while choco.alive:
+        choco.pass_time()
+        print(f"{day}일차: 배고픔 {choco.hunger}, 행복도 {choco.happy}")
+        day += 1
 
-print(choco)
-
-
-dubu.feed()
-choco.feed()
-
-print(choco.name, "배고픔", choco.hunger)
-
-for i in range(4):
-    choco.play()
-print("행복도:",choco.happy, "에너지",choco.energy)
+    print(choco)
 
 
-# choco.sleep()
-print("에너지:",choco.energy)
-    #---테스트코드----
+    print("pet.py의__name__:",__name__)
+
+    dubu.feed()
+    choco.feed()
+
+    print(choco.name, "배고픔", choco.hunger)
+
+    for i in range(4):
+        choco.play()
+    print("행복도:",choco.happy, "에너지",choco.energy)
+
+
+    # choco.sleep()
+    print("에너지:",choco.energy)
+        #---테스트코드----
+

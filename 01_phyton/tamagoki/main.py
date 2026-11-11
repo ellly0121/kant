@@ -1,6 +1,7 @@
-def main():
-    print("Hello from tamagoki!")
+from pet import Pet
+
+choco = Pet ("초코")
+print(choco)
 
 
-if __name__ == "__main__":
-    main()
+print("pet.py의__name__:",__name__)
