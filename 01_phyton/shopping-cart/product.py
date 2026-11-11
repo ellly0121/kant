@@ -15,30 +15,28 @@ class Product ():
         return self.stock == 0
 
     def __str__(self):
-        stock_text = "품절" if self.is_sold_out() else f"재고 {self.stock}개"
-        return f"{self.id:>2} {self.name:<10} {self.price:>8,} {stock_text}"
+        stock_text = "(품절)" if self.is_sold_out() else f"(재고{self.stock:>2}개)"
+        return f"{self.id:>2}. {self.name}\t{self.price:>15,}원 {stock_text}"
 
 
 
 #-----------------------------------------------
 # 테스트 코드
 #-----------------------------------------------
-products = [
-    Product("무선이어폰",80_000,3),
-    Product("텀블러",15_000,10),
-    Product("보조베터리",32_000,10),
-    Product("마우스",9_000,0),
-    Product("USB 허브",30_000,10)
-]
+#이 파일을 직접 실행 시켰을 때만 코드가 실행 되도록 하는 로직
+#uv run product.py
+if __name__ == "__main__":
+
+    products = [
+        Product("무선이어폰",80_000,3),
+        Product("텀블러",15_000,10),
+        Product("보조베터리",32_000,10),
+        Product("마우스",9_000,0),
+        Product("USB 허브",30_000,10)
+    ]
 
 
-for p in products: print(p)
-
-
-
-
-#print (earphone)
-#print (tumbler)
+    for p in products: print(p)
 
 
 

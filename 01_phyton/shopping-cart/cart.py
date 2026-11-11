@@ -1,0 +1,108 @@
+from product import Product
+
+class Cart:
+    def __init__(self):
+    # 빈 장바구니 생성:
+        self.items = {} # (상품 수량)
+
+    # 장바구니에 상품 담기
+    def add(self,product,qty):
+        #품절 상품은 담을 수 없다.
+        if product.is_sold_out():
+            print("품절된 상품입니다.")
+            return 
+        
+        # 이미 장바구니에 담겨있는 수량
+        in_cart_qty = self.items.get(product,0)
+        extra_qty = product.stock - in_cart_qty
+        if qty > extra_qty: # 재고 수량 범위를 벋어난 경우
+            print(f"재고가 부족합니다.🥲 (담을 수 있는 수량: {extra_qty}개)")
+            return
+        
+        self.items[product] = self.items.get(product,0) + qty
+        print(f"{product.name} {qty}개를 담았습니다.😁")
+
+        #장바구니에서 상품제거(뻬기)
+    def remove(self, product, qty):
+        #장바구니에 없는 상품(뺄수없음)
+        if product not in self.items:
+            print("장바구니에 해당 상품이 없습니다.😒")
+            return
+        #담은 수량 이상 빼면 상품을 통채로 삭제
+        if qty >= self.items[product]:
+            del self.items[product] # 해당상품을 딕셔너리에서 삭제
+            print(f"{product.name}을 장바구니에서 모두 뺐습니다.🥺")
+        else:
+            self.items[product] -= qty
+            print(f"{product.name} {qty}개를 뺐습니다.🤔")
+
+    #장바구니 비어있는지 확인
+    def is_empty(self):
+        return len(self.items) == 0
+
+    #상품합계계산
+    def subtotal(self):
+        return sum(p.price * q for p,q in self.items.items())
+
+    #배송비
+    def shipping(self):
+        if self.is_empty(): return 0
+        return 0 if self.subtotal() >= 30_0000 else 3_000
+
+    #결제금액계산
+    def total(self):
+        return self.subtotal() + self.shipping()
+
+    #장바구니 내용 출력
+    def show(self):
+        line = "-" * 45
+        print (line)
+        if self.is_empty():
+            print("장바구니가 비어있습니다.")
+
+        for p, q in self.items.items():
+            #제품명 x 수량 = 총합계
+            print(f"{p.name:<10}\tx {q:<3}\t{p.price * q:>7,}원")
+
+        print(line)
+        print(f"{'상품 합계':<10}\t{self.subtotal():>15,}원")
+        print(f"{'배송비':<10}\t{self.shipping():>15,}원")
+        print(f"{'결제 금액':<10}\t{self.total():>15}원")
+        print(line)
+
+    def checkout(self):
+        if self.is_empty():return
+
+        self.show()
+        #재고감소처리
+        for p,q in self.items.items():
+            p.stock = q
+
+        #장바구니비우기
+        self.items.clear()
+
+        print("결제가 완료되었습니다. 감사합니다.")
+
+            
+#-----------------------------------------------------------------------------------
+# 테스트 코드
+#-----------------------------------------------------------------------------------
+# 제품 인스턴스 생성
+tumbler = Product("텀블러", 15_000,10)
+mousepad = Product("마우스패드",9_000,0)
+
+#카트 인스턴스 생성
+cart = Cart()
+cart.add(tumbler, 1)
+cart.add(mousepad, 2)
+cart.checkout ()
+
+print(tumbler)
+print(mousepad)
+
+
+
+#for p,q in cart.items.items():
+    #print(f"{p.id} : {p.name} x {q}")
+
+print("남은 종류 : ", len(cart.items))
