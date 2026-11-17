@@ -1,5 +1,5 @@
 def main():
-    print("Hello from shop!")
+    print("Hello from second-project!")
 
 
 if __name__ == "__main__":

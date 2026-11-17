@@ -1,5 +1,10 @@
 ## Docker CIL 명령어
 
+
+## 컨테이너 실행(구동), 올린다, 로드한다.
+```sh
+docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18
+
 ### 컨테이너 목록 조회
 ```sh
 docker ps
@@ -14,6 +19,7 @@ docker ps -a
 ```sh
 docker cp kant_shop.sql my-pg:/tmp/kant_shop.sql 
 # kant_shop.sql -> my-pg 로 복사이동한다 
+
 ```
 - 1번째 방법
 ```sh
@@ -30,3 +36,19 @@ docker exec -it my-pg psql -U postgres kant_shop.sql
 
 ```sh
 docker exec -it my-pg psql -U postgres -d kant_shop
+```
+
+----
+
+## 도커 볼륨
+
+```sh
+docker volume ls
+docker volume creat [볼륨명]
+docker volume inspect [볼륨명]
+```
+- 기본 컨테이너에 볼륨을 연결하기
+
+```sh
+docker exec -it my-pg psql -U postgres -d kant_shop -c "SELECT * FROM product"
+```
