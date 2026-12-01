@@ -70,3 +70,11 @@ nav ul {
     color: #1d64b0;
 
 }
+
+main section {
+    background-color: white;
+    border: 1px solid #e6c9df;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}

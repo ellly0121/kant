@@ -1,0 +1,11 @@
+body {
+    background-color: #ffdbfc;
+}
+
+.heart-list {
+    list-style-type: "♥  ";
+}
+
+.heart-list li::marker {
+    color: hotpink;
+}
