@@ -10,8 +10,8 @@
 
 <body clas="page">
     <!-- 메뉴링크 만들기 -->
-ㅅ        <h1>황현정 (HyunJung Hwang)</h1>
-        <p>프론트엔드에서 백엔드로 <mark>영역을 넓히는</mark> 개발자</p>
+    <h1>황현정 (HyunJung Hwang)</h1>
+    <p>프론트엔드에서 백엔드로 <mark>영역을 넓히는</mark> 개발자</p>
     </header>
 
     <nav>
@@ -30,11 +30,11 @@
         <section id="about">
             <h2>기본정보</h2>
             <p> <img src=" ./images/mine.png" alt="내 사진" width="300" /></p>
-            <p><b>이름</b> 황현정</p>
-            <p><b>생일</b> 1996년 1월 21일</p>
-            <p><b>MBTI</b> ISTP</p>
-            <p><b>지역</b> 인천광역시 영종구</p>
-            <p><b>목표</b> AX 엔지니어 솔루션으로 취업하기</p>
+            <p><b>❣️이름</b> 황현정</p>
+            <p><b>❣️생일</b> 1996년 1월 21일</p>
+            <p><b>❣️MBTI</b> ISTP</p>
+            <p><b>❣️지역</b> 인천광역시 영종구</p>
+            <p><b>❣️목표</b> AX 엔지니어 솔루션으로 취업하기</p>
         </section>
 
         <hr>
@@ -77,30 +77,39 @@
             <h2>취미</h2>
 
             <h4>요리하기</h4>
-            <p>집에서 지인들을 초대해서 요리를 자주 만들어서 다같이 시간을 보냅니다.<br>
-                <br>
-                <b>** BEST 인기메뉴 **</b><br>
-            <ol>
-                1. 반반 파전김치전<br>
-                2. 아롱사태 수육<br>
-                3. 소갈비찜<br><br>
-            </ol>
-            *한식LOVER입니다*<br>
+            <ul class="heart-list">
+                <p>집에서 지인들을 초대해서 요리를 자주 만들어서 다같이 시간을 보냅니다.<br>
+                    <br>
+                    <b>** BEST 인기메뉴 **</b><br>
+                <ol>
+                    <li> 반반 파전김치전</li>
+                    <br>
+                    <li> 아롱사태 수육</li>
+                    <br>
+                    <li> 소갈비찜</li>
+                    <br>
+                    <br>
+                </ol>
+                *한식LOVER입니다*<br>
+            </ul>
             </p>
 
             <p>
             <h4>운동하기</h4>
-            헬스와 필라테스를 좋아합니다.<br>
-            올 여름에는 생존수영도 배우기 시작했습니다.
+            <ul class="heart-list">
+                <li>헬스와 필라테스를 좋아합니다.</li><br>
+                <li>올 여름에는 생존수영도 배우기 시작했습니다.
+            </ul>
+            </ul>
             </p>
         </section>
         <hr>
 
         <section id="contact">
             <h2>연락처</h2>
-            <address><a href="" hhh960121#gmail.com">이메일: hhh960121@gmial.com</a></address><br>
-            <address><a href="" https://github.com/ellllybean-lab">Git=Hub: https://github.com/ellllybean-lab</a>
-            </address>
+            <address><a href="" hhh960121#gmail.com"> 이메일: hhh960121@gmial.com</a></address><br>
+            <address><a href="" https://github.com/ellllybean-lab"> Git=Hub: https://github.com/ellllybean-lab</a>
+            </address><br>
 
         </section>
         <hr>
@@ -112,33 +121,32 @@
                 <h2>한마디<h2>
 
                         <p>
-                            <label for="userNameId">닉네임</label>
+                            <label for="userNameId">닉네임</label><br>
                             <input type="text" id="userNameId" name="userName" placeholder="예: 나는귀염둥이" required>
                         </p>
 
                         <p>
-                            <label for="face">내 첫인상은?:</label>
+                            <label for="face">내 첫인상은?:</label><br>
                             <select id="face" name="face">
-                                <option value="예쁘다">예쁘다</option>
-                                <option value="못생김" selected>못생김</option>
+                                <option value="예쁘다" selected>예쁘다</option>
+                                <option value="못생겼다">못생겼다</option>
+                                <option value="이상하다">이상하다</option>
+                                <option value="무섭다">무섭다</option>
+                                <option value="싸가지없다">싸가지없다</option>
                             </select>
 
                         <p>
-                            <label for="intro">응원 메세지</label>
+                            <label for="intro">응원 메세지</label><br>
                             <textarea id="intro" name="intro" rows="5" cols="30" placeholder="우리모두 화이팅!"></textarea>
                         </p>
 
                         <p>
-                            <label for="tech">같이 공부하고 싶어요</label>
                             <input type="checkbox" id="tech" name="tech" value="같이 공부하고 싶어요">
+                            <label for="tech">같이 공부하고 싶어요</label>
                         </p>
+                        <button type="submit">남기기</button>
+                        <button type="submit">지우기</button>
 
-                        <p>
-                            <button type="submit">남기기</button>
-                        </p>
-                        <p>
-                            <button type="submit">지우기</button>
-                        </p>
         </form>
         <hr>
         </section>
